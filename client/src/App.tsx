@@ -13,7 +13,6 @@ type Screen = "landing" | "dashboard" | "new" | "workspace";
 type Tab = "analysis" | "brief" | "checklist" | "questions";
 const STORAGE_KEY = "briefready.projects.v1";
 const DRAFT_KEY = "briefready.draft.v1";
-const API_BASE = import.meta.env.VITE_API_URL ?? "";
 const AREAS = ["Pages and scope", "Functionality", "Content ownership", "Design references", "Deadline", "Budget", "Hosting", "Domain", "Revisions", "Client approvals", "Definition of done"];
 const SECTION_TITLES = ["Overview", "Objectives", "Confirmed Scope", "Confirmed Features", "Unclear Requirements", "Missing Decisions", "Technical Considerations", "Pending Approvals", "Definition of Done"];
 const QUESTION_MESSAGE = "Hi, thank you for sharing your project requirements. Before we begin development, I would like to clarify a few details to ensure the final result matches your expectations.";
@@ -185,7 +184,7 @@ export default function App() {
     if (!demo && message.length > 12000) { setError("Your message is over the 12,000-character limit. Trim it down and try again."); return; }
     setBusy(true);
     try {
-      const response = await fetch(`${API_BASE}${demo ? "/api/demo" : "/api/analyze"}`, demo ? { method: "GET" } : {
+      const response = await fetch(demo ? "/api/demo" : "/api/analyze", demo ? { method: "GET" } : {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message }),
       });
       let data: { error?: string; originalMessage?: string; analysis?: Analysis };
